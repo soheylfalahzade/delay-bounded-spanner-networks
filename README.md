@@ -647,6 +647,29 @@ Each cell is the share of all arcs (not of the spanner) that must be added to th
 
 ---
 
+### 5z. Extension: a certified backbone for response bases and critical sites
+
+The all-pairs spanner keeps most of the arcs of road networks (section 4). This extension, which complements sections
+5l, 5p, 5v, 5x and 5y, asks what
+happens if only paths from **response bases to a set of critical sites** must stay within the delay bound, and whether
+that smaller backbone survives **region faults** (a closed disc of 150 or 300 m).
+
+On six OpenStreetMap cities (3000 m graphs, bases = OSM fire/ambulance stations, sites = hospitals, clinics, police,
+schools), the base-to-site backbone has 1-15% of the arcs. A certificate valid for every node-centred disc of radius 150
+or 300 m costs 1.9-3.8 times the unrepaired backbone (3.4-31% of the arcs) and had 0-2 failures on 100 held-out discs.
+A greedy arc-disjoint-pair heuristic is 0.8-1.9 times as expensive as the certificate and fails on 1-16% of the disc
+faults. Between 1% and 18% of the pairs (60% in Isfahan, cause unverified) can be disconnected by some disc of at most
+300 m and are outside the guarantee; the vertex cut, not the arc cut, is the binding one.
+
+**Limits:** hourly travel times are the repository's synthetic model (only hours 4 and 17 are certified), one direction,
+a greedy upper bound without a lower bound, few bases per city because OSM tagging is incomplete, and a fault family
+of node-centred discs. Runs on the 1500 m crops are superseded because the crop removes by-pass routes.
+
+Definitions, construction, all tables, limitations and the exact commands are in [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md);
+code is in `extensions/`, outputs in `results/extensions_final/`, tests in `tests/test_emergency_backbone.py`.
+
+---
+
 ## 5e. Figures
 
 ![Certification on measured traffic](results/figures/fig1_certification_real_traffic.png)
