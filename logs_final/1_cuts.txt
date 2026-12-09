@@ -1,0 +1,26 @@
+Tehran
+[cache] loaded 'Tehran' from Tehran_eaa8063e9c4534e7.pkl (9958 nodes / 18905 edges, fetched 2026-12-06T20:36:19Z); pass --refresh-cache to refetch.
+  pairs with rho <= 300 m: 54
+  of which cut off a pocket (< 300 nodes on the small side): 54 (100%); two large sides: 0
+  top cut locations (OpenStreetMap link, #pairs, median rho, median small side, median distance to centre):
+   https://www.openstreetmap.org/?mlat=35.68110&mlon=51.39238#map=17/35.68110/51.39238  pairs=9  rho=137 m  small_side=4  dist=1200 m
+   https://www.openstreetmap.org/?mlat=35.70085&mlon=51.38643#map=17/35.70085/51.38643  pairs=6  rho=98 m  small_side=2  dist=1582 m
+   https://www.openstreetmap.org/?mlat=35.68801&mlon=51.40358#map=17/35.68801/51.40358  pairs=6  rho=72 m  small_side=5  dist=1394 m
+   https://www.openstreetmap.org/?mlat=35.68056&mlon=51.40299#map=17/35.68056/51.40299  pairs=3  rho=0 m  small_side=4  dist=2007 m
+   https://www.openstreetmap.org/?mlat=35.67728&mlon=51.39792#map=17/35.67728/51.39792  pairs=3  rho=287 m  small_side=10  dist=1998 m
+   https://www.openstreetmap.org/?mlat=35.68360&mlon=51.39715#map=17/35.68360/51.39715  pairs=3  rho=0 m  small_side=5  dist=1229 m
+   https://www.openstreetmap.org/?mlat=35.67676&mlon=51.39019#map=17/35.67676/51.39019  pairs=3  rho=143 m  small_side=12  dist=1611 m
+   https://www.openstreetmap.org/?mlat=35.68784&mlon=51.39583#map=17/35.68784/51.39583  pairs=3  rho=251 m  small_side=10  dist=711 m
+Isfahan
+[cache] loaded 'Isfahan' from Isfahan_d6cf287487f035be.pkl (20543 nodes / 41977 edges, fetched 2026-12-06T20:48:51Z); pass --refresh-cache to refetch.
+  pairs with rho <= 300 m: 52
+  of which cut off a pocket (< 300 nodes on the small side): 52 (100%); two large sides: 0
+  top cut locations (OpenStreetMap link, #pairs, median rho, median small side, median distance to centre):
+   https://www.openstreetmap.org/?mlat=32.66174&mlon=51.68397#map=17/32.66174/51.68397  pairs=35  rho=236 m  small_side=99  dist=1361 m
+   https://www.openstreetmap.org/?mlat=32.65430&mlon=51.65990#map=17/32.65430/51.65990  pairs=4  rho=0 m  small_side=14  dist=742 m
+   https://www.openstreetmap.org/?mlat=32.65158&mlon=51.67622#map=17/32.65158/51.67622  pairs=2  rho=0 m  small_side=6  dist=990 m
+   https://www.openstreetmap.org/?mlat=32.65388&mlon=51.66603#map=17/32.65388/51.66603  pairs=2  rho=21 m  small_side=19  dist=166 m
+   https://www.openstreetmap.org/?mlat=32.65179&mlon=51.67311#map=17/32.65179/51.67311  pairs=2  rho=225 m  small_side=8  dist=702 m
+   https://www.openstreetmap.org/?mlat=32.65864&mlon=51.66652#map=17/32.65864/51.66652  pairs=2  rho=0 m  small_side=13  dist=573 m
+   https://www.openstreetmap.org/?mlat=32.65557&mlon=51.67199#map=17/32.65557/51.67199  pairs=2  rho=0 m  small_side=2  dist=338 m
+   https://www.openstreetmap.org/?mlat=32.64756&mlon=51.66540#map=17/32.64756/51.66540  pairs=2  rho=0 m  small_side=1  dist=793 m

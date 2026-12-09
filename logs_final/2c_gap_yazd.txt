@@ -1,0 +1,3 @@
+Yazd
+[cache] loaded 'Yazd' from Yazd_08afd78eaadbd933.pkl (11580 nodes / 26028 edges, fetched 2026-12-06T20:29:50Z); pass --refresh-cache to refetch.
+  no window with >= 3 sites

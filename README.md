@@ -943,6 +943,8 @@ If Overpass/OSMnx is unreachable, the pipeline transparently falls back to the d
 
 ---
 
+Status of every script in `extensions/` (main / support / exploratory / superseded): [`docs/CODE_STATUS.md`](docs/CODE_STATUS.md).
+
 ## Claims and evidence
 
 <!-- BEGIN:claims -->
