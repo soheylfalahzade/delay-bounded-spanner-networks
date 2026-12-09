@@ -17,6 +17,50 @@
 
 <sub>Animation: the greedy construction on a small synthetic network. For each street segment (orange) the best detour in the spanner built so far is compared with the bound in every hour; the segment is kept as soon as one hour has no detour within the bound. Regenerate with `python benchmarks/make_visuals.py`.</sub>
 
+## Contents
+
+- [Research Program](#research-program)
+- [1. Problem](#1-problem)
+- [2. Algorithm — Delay-Bounded Greedy Spanner](#2-algorithm--delay-bounded-greedy-spanner)
+- [3. Baselines compared](#3-baselines-compared)
+- [4. Results](#4-results)
+- [5. Verification & Reproducibility](#5-verification--reproducibility)
+- [5b. Benchmarks against the literature](#5b-benchmarks-against-the-literature)
+- [5c. Why road networks barely sparsify: a forced-edge lower bound](#5c-why-road-networks-barely-sparsify-a-forced-edge-lower-bound)
+- [5d. Large-t behaviour and morphology](#5d-large-t-behaviour-and-morphology)
+- [5e. Figures](#5e-figures)
+- [5f. Continuous-time guarantee (off-grid robustness)](#5f-continuous-time-guarantee-off-grid-robustness)
+- [5g. Larger radius (3.5 km)](#5g-larger-radius-35-km)
+- [5h. Congestion model vs measured street speeds (NYC)](#5h-congestion-model-vs-measured-street-speeds-nyc)
+- [5i. Sensitivity to congestion severity](#5i-sensitivity-to-congestion-severity)
+- [5j. Gap to the exact optimum on small instances](#5j-gap-to-the-exact-optimum-on-small-instances)
+- [5k. Scaling](#5k-scaling)
+- [5l. Region faults (the definition of Abam et al. applied to road networks)](#5l-region-faults-the-definition-of-abam-et-al-applied-to-road-networks)
+- [5m. Forced edges by hour](#5m-forced-edges-by-hour)
+- [5n. Is the greedy spanner edge-minimal?](#5n-is-the-greedy-spanner-edge-minimal)
+- [5o. Exact optimum on windows of real road networks](#5o-exact-optimum-on-windows-of-real-road-networks)
+- [5p. Emergency response times](#5p-emergency-response-times)
+- [5q. More cities](#5q-more-cities)
+- [5r. Metropolitan scale](#5r-metropolitan-scale)
+- [5s. How much does direction matter?](#5s-how-much-does-direction-matter)
+- [5t. Total street length and lightness](#5t-total-street-length-and-lightness)
+- [5u. Does the processing order matter?](#5u-does-the-processing-order-matter)
+- [5v. All disc faults of one radius (exact)](#5v-all-disc-faults-of-one-radius-exact)
+- [5w. Dose-response for one-way streets](#5w-dose-response-for-one-way-streets)
+- [5x. Disconnection or stretch? Single failures](#5x-disconnection-or-stretch-single-failures)
+- [5y. Budget versus coverage](#5y-budget-versus-coverage)
+- [5z. Extension: a certified backbone for response bases and critical sites](#5z-extension-a-certified-backbone-for-response-bases-and-critical-sites)
+- [6. Reproduce](#6-reproduce)
+- [7. Repository layout](#7-repository-layout)
+- [Claims and evidence](#claims-and-evidence)
+- [Threats to validity](#threats-to-validity)
+- [8. Known limitations](#8-known-limitations)
+- [9. Related Work](#9-related-work)
+- [Data and attribution](#data-and-attribution)
+- [10. Citation](#10-citation)
+
+---
+
 ## Research Program
 
 This repository is one component of a connected research program on emergency-aware urban network control. The four repositories share a problem family, not code: each is self-contained and makes claims only within its own tested scope.
@@ -295,7 +339,187 @@ Because the forced share is close to 100% at small t, retention is close to the 
 
 The share removed falls as t grows, in line with the growing gap in the table above: at large t the forced bound is far from what the greedy construction reaches, and the exact-optimum study in section 5j (small random instances only) shows that the greedy excess is also larger there.
 
-### 5l. Region faults (the definition of Abam et al. applied to road networks)
+## 5e. Figures
+
+![Certification on measured traffic](results/figures/fig1_certification_real_traffic.png)
+*Fig. 1. METR-LA and PEMS-BAY: edges kept and attained worst-edge stretch. Filled markers are certified; hollow markers violate the bound.*
+
+![Forced-edge lower bound](results/figures/fig2_forced_edge_bound.png)
+*Fig. 2. Theorem 2 lower bound vs. delay-bounded greedy retention (a) and the gap per city and t (b).*
+
+![Morphology matrices](results/figures/fig3_morphology_matrix.png)
+*Fig. 3. Spearman matrices with Benjamini-Hochberg-corrected significance, and retention vs. bridge share.*
+
+![Baselines](results/figures/fig4_baselines.png)
+*Fig. 4. Joint construction vs. union of per-hour greedy spanners (a), general graphs vs. Baswana-Sen (b), classical lightness-stretch trade-off (c).*
+
+![Forced edges on city street networks](results/figures/fig5_network_maps_t2.png)
+*Fig. 5. Forced edges (Theorem 2, blue), edges kept although not forced (green) and edges removed (red) at t = 2 on four OSM city cores.*
+
+![Twelve cities at 3.5 km](results/figures/fig7_scale_12cities.png)
+*Fig. 7. 3.5 km street networks of twelve cities: delay-bounded greedy retention against the forced-edge lower bound (a), and the gap in points (b). Every spanner is certified; the orange triangles are the static free-flow baseline, which is not.*
+
+![Exact optimum on small instances](results/figures/fig8_optimality_gap.png)
+*Fig. 8. Exact optimum on small random time-varying digraphs: mean edges kept by the lower bound, the optimum, the greedy construction and the union baseline (a), and how many edges the greedy construction keeps beyond the optimum (b).*
+
+![Continuous-time guarantee](results/figures/fig9_offgrid_cost.png)
+*Fig. 9. Between the grid hours on METR-LA and PEMS-BAY: edges kept by three certificates (top), and the worst sampled stretch relative to the bound (bottom).*
+
+![Severity of the congestion model](results/figures/fig10_severity.png)
+*Fig. 10. Sensitivity to the severity of the congestion model: retention and lower bound at t = 1.5 and t = 2 (a, b), and the static free-flow baseline's violating edges (c).*
+
+![Certification matrix](results/figures/fig11_certification_matrix.png)
+*Fig. 11. Certification matrix on measured speeds: edges kept and certification result of four constructions for each t, on METR-LA and PEMS-BAY.*
+
+![Edge anatomy](results/figures/fig12_edge_anatomy.png)
+*Fig. 12. Anatomy of the street segments in the twelve cities: how much alternative each segment has, measured by the best detour at the worst hour relative to the segment's own cost.*
+
+![Construction cost](results/figures/fig13_scaling.png)
+*Fig. 13. Construction time and bounded-Dijkstra runs per edge on four growing subnetworks of the focus city (four points only; no claim about asymptotics is made).*
+
+Vector (PDF) versions of all figures are in `results/figures/`. Regenerate with `python benchmarks/make_figures.py` and `python benchmarks/make_figures_extra.py`; the banner, the pipeline diagram and the animation come from `python benchmarks/make_visuals.py`.
+
+---
+
+## 5f. Continuous-time guarantee (off-grid robustness)
+
+Theorem 1 certifies the 24 grid hours. `benchmarks/offgrid_guarantee.py` implements two provable continuous-time constructions (Theorems 3 and 3b, derivations in the script docstring) based on the piecewise-linear profile `td_cost`. Theorem 3b uses a per-edge interpolation factor rho_e and certifies every time of day. Edges kept (%), measured speeds, sub-grid of 7.5 min:
+
+| Dataset | T | grid-only (Thm 1) | continuous-time (Thm 3b) | edges kept only because rho_e^2 >= T (%) | off-grid violations in sampled checks |
+|---|---|---|---|---|---|
+| METR-LA | 1.5 | 33.5 | 44.1 | 4.03 | 0 |
+| METR-LA | 2.0 | 28.1 | 30.8 | 0.00 | 0 |
+| METR-LA | 3.0 | 25.0 | 24.3 | 0.00 | 0 |
+| PEMS-BAY | 1.5 | 22.7 | 27.0 | 1.22 | 0 |
+| PEMS-BAY | 2.0 | 22.0 | 22.3 | 0.00 | 0 |
+| PEMS-BAY | 3.0 | 21.7 | 21.4 | 0.00 | 0 |
+
+The single global factor of Theorem 3 is feasible only at T = 3 on both datasets (rho = 1.176 / 1.173 even on a 3.75-minute sub-grid); the per-edge version removes that restriction. The sampled off-grid checks are empirical sanity checks; the guarantee is the theorem. Raw results: `results/benchmarks/offgrid_guarantee_metrla.csv`, `offgrid_guarantee_pemsbay.csv`.
+
+```bash
+python benchmarks/offgrid_guarantee.py --dataset metrla  --speeds METR-LA.csv  --T 1.5 2.0 3.0
+python benchmarks/offgrid_guarantee.py --dataset pemsbay --speeds PEMS-BAY.csv --T 1.5 2.0 3.0
+```
+
+---
+
+## 5g. Larger radius (3.5 km)
+
+Generated by `scripts/update_readme_from_results.py` from `results/benchmarks/large_scale_3500m.csv` (`python benchmarks/large_scale_run.py --dist 3500`). Real OpenStreetMap networks only; the delay-bounded spanner is certified in every row.
+
+| City | Nodes | Edges | t | Delay-bounded kept (%) | Forced lower bound (%) | Static free-flow kept (%) | Static free-flow certified | Union of per-hour greedy kept (%) |
+|---|---|---|---|---|---|---|---|---|
+| Isfahan | 27646 | 57209 | 1.5 | 98.7 | 98.7 | 98.5 | no |  |
+| Isfahan | 27646 | 57209 | 2 | 97.8 | 97.4 | 97.6 | no | 97.9 |
+| Isfahan | 27646 | 57209 | 3 | 96.1 | 94.5 | 95.9 | no |  |
+| Tokyo | 7596 | 18938 | 1.5 | 95.9 | 95.7 | 95.0 | no |  |
+| Tokyo | 7596 | 18938 | 2 | 92.0 | 90.2 | 90.6 | no | 92.6 |
+| Tokyo | 7596 | 18938 | 3 | 85.0 | 75.9 | 83.8 | no |  |
+| Manhattan | 2637 | 5583 | 1.5 | 96.8 | 96.6 | 94.0 | no |  |
+| Manhattan | 2637 | 5583 | 2 | 92.6 | 89.8 | 89.2 | no | 93.9 |
+| Manhattan | 2637 | 5583 | 3 | 86.5 | 77.5 | 83.8 | no |  |
+| Mashhad | 5707 | 13334 | 1.5 | 96.2 | 95.6 | 95.2 | no |  |
+| Mashhad | 5707 | 13334 | 2 | 91.5 | 88.1 | 90.2 | no | 93.4 |
+| Mashhad | 5707 | 13334 | 3 | 85.4 | 77.7 | 84.4 | no |  |
+| Qom | 11999 | 28118 | 1.5 | 96.2 | 95.5 | 95.2 | no |  |
+| Qom | 11999 | 28118 | 2 | 91.1 | 87.9 | 90.1 | no | 92.3 |
+| Qom | 11999 | 28118 | 3 | 85.6 | 78.5 | 84.8 | no |  |
+| Tehran | 13709 | 26241 | 1.5 | 98.1 | 97.8 | 97.7 | no |  |
+| Tehran | 13709 | 26241 | 2 | 96.4 | 95.1 | 95.8 | no | 96.9 |
+| Tehran | 13709 | 26241 | 3 | 93.9 | 90.4 | 93.3 | no |  |
+| Shiraz | 10470 | 22673 | 1.5 | 97.1 | 96.6 | 96.5 | no |  |
+| Shiraz | 10470 | 22673 | 2 | 94.7 | 92.9 | 94.0 | no | 95.4 |
+| Shiraz | 10470 | 22673 | 3 | 91.7 | 88.0 | 91.2 | no |  |
+| Yazd | 14611 | 32883 | 1.5 | 97.7 | 97.4 | 97.3 | no |  |
+| Yazd | 14611 | 32883 | 2 | 95.2 | 93.9 | 94.7 | no | 95.8 |
+| Yazd | 14611 | 32883 | 3 | 91.6 | 88.0 | 91.1 | no |  |
+| Melbourne | 7281 | 15226 | 1.5 | 97.2 | 96.9 | 96.4 | no |  |
+| Melbourne | 7281 | 15226 | 2 | 94.5 | 93.0 | 93.4 | no | 95.1 |
+| Melbourne | 7281 | 15226 | 3 | 90.2 | 86.0 | 89.2 | no |  |
+| Cairo | 17902 | 43107 | 1.5 | 97.8 | 97.5 | 97.4 | no |  |
+| Cairo | 17902 | 43107 | 2 | 94.0 | 91.7 | 93.4 | no | 95.0 |
+| Cairo | 17902 | 43107 | 3 | 87.8 | 80.7 | 87.1 | no |  |
+| Barcelona | 4632 | 8570 | 1.5 | 97.7 | 97.5 | 97.0 | no |  |
+| Barcelona | 4632 | 8570 | 2 | 95.9 | 95.0 | 95.2 | no | 96.5 |
+| Barcelona | 4632 | 8570 | 3 | 92.5 | 88.5 | 91.2 | no |  |
+| Amsterdam | 5977 | 13270 | 1.5 | 94.2 | 93.1 | 93.4 | no |  |
+| Amsterdam | 5977 | 13270 | 2 | 91.0 | 87.8 | 90.2 | no | 92.0 |
+| Amsterdam | 5977 | 13270 | 3 | 86.7 | 79.6 | 85.9 | no |  |
+
+---
+
+## 5h. Congestion model vs measured street speeds (NYC)
+
+Generated by `scripts/nyc_multi_borough.py` from the NYC DOT traffic-speed feed (dataset `i4gi-tjb9`, 2026-09-01 to 2026-10-01, weekdays only) and `results/congestion_shape_validation_<borough>.json`. The model's peak/off-peak slowdown for its representative edge is 1.50x.
+
+| Borough | Weekdays | Pearson r (95% CI) | Spearman rho | Measured peak/off-peak slowdown | Slowest / fastest hour |
+|---|---|---|---|---|---|
+| Manhattan | 20 | 0.69 (0.61 to 0.74) | 0.76 | 2.07x | 17:00 / 5:00 |
+| Brooklyn | 20 | 0.84 (0.81 to 0.87) | 0.87 | 1.84x | 17:00 / 4:00 |
+
+![Model vs measured street speeds](results/figures/fig6_nyc_shape.png)
+
+This is a shape comparison for one month; it is not a calibration of congestion severity (see section 5i for sensitivity to severity).
+
+---
+
+## 5i. Sensitivity to congestion severity
+
+Generated by `scripts/render_severity_section.py` from `results/benchmarks/severity_sensitivity.csv` (`python benchmarks/severity_sensitivity.py`; cities: Cairo, Isfahan, Manhattan, Tokyo). The excess delay of every edge is rescaled, tt_k(h) = tt_ff (1 + k (tt(h)/tt_ff - 1)); k = 1 is the original model. Measured peak/off-peak slowdowns are 1.34-1.38x on freeways and 2.07x on Manhattan streets against 1.50x for the model's representative edge; k = 2.14 reproduces the Manhattan slowdown for that edge.
+
+| Severity factor k | Mean per-edge max/min travel-time ratio | t | Delay-bounded kept (%) | Forced lower bound (%) | Static free-flow kept (%) | Static free-flow uncertified (cities) | Mean violating edges, static free-flow | Delay-bounded certified in all cities |
+|---|---|---|---|---|---|---|---|---|
+| 0.5 | 1.20 | 1.5 | 96.0 | 95.8 | 95.0 | 4 of 4 | 17 | yes |
+| 0.5 | 1.20 | 2 | 93.1 | 92.0 | 92.1 | 4 of 4 | 23 | yes |
+| 1 | 1.39 | 1.5 | 96.5 | 96.3 | 95.0 | 4 of 4 | 29 | yes |
+| 1 | 1.39 | 2 | 93.8 | 92.8 | 92.1 | 4 of 4 | 37 | yes |
+| 1.5 | 1.59 | 1.5 | 96.9 | 96.8 | 95.0 | 4 of 4 | 38 | yes |
+| 1.5 | 1.59 | 2 | 94.2 | 93.3 | 92.1 | 4 of 4 | 48 | yes |
+| 2.14 | 1.84 | 1.5 | 97.1 | 97.0 | 95.0 | 4 of 4 | 44 | yes |
+| 2.14 | 1.84 | 2 | 94.6 | 93.7 | 92.1 | 4 of 4 | 58 | yes |
+
+Means are over the listed cities. The static free-flow baseline does not depend on k (it ignores congestion), so its retention is constant while its violations are measured against the rescaled profile.
+
+---
+
+## 5j. Gap to the exact optimum on small instances
+
+On road networks the optimum is out of reach, so the quality of the greedy construction is measured where it can be computed exactly: random time-varying digraphs small enough for an exhaustive search over subgraphs. This says nothing about road-network size or structure; it shows how far the construction can be from the best possible subgraph when the answer is known.
+
+<!-- BEGIN:optimality -->
+| t | Instances | Exact optimum (edges, mean) | Forced edges (Theorem 2, mean) | Greedy (mean) | Union of per-hour greedy (mean) | Instances where greedy is optimal | Largest greedy excess (edges) |
+|---|---|---|---|---|---|---|---|
+| 1.1 | 265 | 15.72 | 15.72 | 15.72 | 15.73 | 99.6% | 1 |
+| 1.5 | 265 | 14.57 | 14.54 | 14.62 | 14.90 | 95.1% | 2 |
+| 2 | 265 | 13.09 | 12.89 | 13.33 | 14.40 | 77.4% | 3 |
+| 3 | 265 | 11.02 | 10.06 | 11.87 | 14.02 | 38.9% | 4 |
+
+Random strongly connected time-varying digraphs with 5 to 9 nodes and 10 to 26 edges (mean 16.5); 265 instances per t. The optimum is the fewest edges of any subgraph that satisfies the all-pairs, all-hours bound, found by exhaustive search. Source: `results/benchmarks/optimality_gap_raw.csv` (`python benchmarks/optimality_gap.py`).
+<!-- END:optimality -->
+
+The greedy construction is never smaller than the optimum and the optimum is never smaller than the forced-edge bound (both checked on every row). The excess of the greedy construction grows with `t`: it is rare at small `t`, where almost all edges are forced, and common at large `t`, where there is slack to choose among.
+
+---
+
+## 5k. Scaling
+
+How the construction behaves as the network grows. Time is measured on thinned Delaunay networks of increasing size and, where OpenStreetMap could be fetched, on real networks of increasing radius; the machine-independent work (bounded-Dijkstra probes and the nodes they settle) is recorded next to it. If the nodes settled per probe stay bounded while the network grows, the construction cannot be worse than linear in the number of edges.
+
+<!-- BEGIN:scaling -->
+| Networks | Runs | Edges | Largest run | Time exponent (95% bootstrap interval) | Nodes settled per probe | Probes per edge |
+|---|---|---|---|---|---|---|
+| synthetic (thinned Delaunay) | 7 | 2,522 to 2,589,656 | 85.4 s at 2,589,656 edges | 1.09 (1.07 to 1.10) | 5.9 to 6.2 | 4.46 to 4.59 |
+| real (OpenStreetMap) | 18 | 1,110 to 180,157 | 15.0 s at 180,157 edges | 1.15 (1.05 to 1.27) | 7.3 to 29.8 | 1.41 to 3.66 |
+
+The exponent is the slope of log time on log edges at t = 2; settled nodes and probes are counted by a replica that is checked against the library on every row. Source: `results/benchmarks/scaling_large.csv` (`python benchmarks/scaling_large.py`).
+<!-- END:scaling -->
+
+![Scaling study](results/figures/fig14_scaling_large.png)
+*Fig. 14. Scaling of the construction: time against edges with fitted exponents (a), nodes settled per probe (b) and probes per edge (c).*
+
+---
+
+## 5l. Region faults (the definition of Abam et al. applied to road networks)
 
 Abam, de Berg, Farshi and Gudmundsson define region-fault tolerance by comparing the spanner and the reference graph *after the same fault*: for a convex region F, the spanner minus F must be a t-spanner of the reference graph minus F [1]. Here a fault is a disc: every intersection inside it and every street segment touching it is removed from both G and H, and H-F must satisfy the delay bound against G-F at every hour. Theorem 1 applies unchanged to the pair (G-F, H-F), so the check is exact (`benchmarks/region_fault.py`).
 
@@ -318,7 +542,7 @@ Fault-tolerant retention exceeds the nominal retention by 0.04 to 1.44 points. T
 
 Scope: tolerance holds for the sampled family only; regions outside it are covered by the held-out column, not by the certificate. Faults are discs, a street segment touches a disc if its stored polyline does, and the family is a finite random sample. The traffic model is the parametric one used elsewhere in this repository. The forced-bound over the family is a lower bound for that family only and is not claimed to be tight.
 
-### 5m. Forced edges by hour
+## 5m. Forced edges by hour
 
 An edge is forced (Theorem 2) if its detour ratio exceeds t at *some* hour. `benchmarks/forced_by_hour.py` splits that set by hour and compares it with the forced set that a static analysis would obtain from free-flow weights, to show how much of the bound depends on time variation. Mean over 12 networks:
 
@@ -334,7 +558,7 @@ At t = 2, 91.9% of the edges are forced at some hour, 89.3% at every hour, and 1
 
 The congestion profiles of the street networks are parametric (section 8), so the time-dependent part of this decomposition describes the model, not measured street speeds.
 
-### 5n. Is the greedy spanner edge-minimal?
+## 5n. Is the greedy spanner edge-minimal?
 
 For an undirected graph with one static weighting, the greedy spanner has no proper t-spanner of itself [15]. The argument does not carry over to directed graphs: the cycle closed by the last arc of a removed arc's bypass gives a path in the wrong direction. So non-minimality is possible on a directed network even with one static weighting, and with hourly weights the construction also orders arcs by their maximum travel time, so an arc kept early can become redundant once later arcs provide a bypass in the hour that matters. `benchmarks/minimality.py` tests this on every network with the hourly profile and with a static profile (free-flow travel time at every hour): after the construction, arcs of H are examined in reverse order and deleted whenever H minus the arc still satisfies the exact Theorem-1 certificate for every arc of G at all 24 hours. Every pruned spanner is re-certified exactly.
 
@@ -369,7 +593,7 @@ For an undirected graph with one static weighting, the greedy spanner has no pro
 Over 24 (city, profile, t) cells: with the hourly profile the construction is edge-minimal in 2 of 12 (city, t) cells and the removable share of the spanner is 0.03% to 3.10%; with the static profile the construction is edge-minimal in 2 of 12 (city, t) cells and the removable share of the spanner is 0.03% to 2.65%.
 <!-- END:minimality -->
 
-### 5o. Exact optimum on windows of real road networks
+## 5o. Exact optimum on windows of real road networks
 
 Section 5j compares the greedy construction with the exact optimum on small random digraphs. `benchmarks/road_exact.py` repeats the comparison on windows cut from the real city cores: the subgraph induced by the first k intersections of a breadth-first search from a random intersection, restricted to its largest strongly connected component. The edge-wise certificate is necessary and sufficient for the all-pairs, all-hours bound, and every forced edge is in every spanner, so the optimum is the number of forced edges plus the size of the smallest set of non-forced edges completing the certificate; subsets are enumerated by increasing size. Windows with too many non-forced edges for the enumeration are skipped (1 here), never approximated.
 
@@ -385,7 +609,7 @@ Over all solved windows the greedy construction is optimal in 81% of the cases a
 
 Scope: windows are small induced subgraphs of the city cores, so their boundary is artificial, and the windows solved exactly are biased towards those with few non-forced edges. This is a statement about small road-like instances, not about a whole network.
 
-### 5p. Emergency response times
+## 5p. Emergency response times
 
 Response bases are placed by farthest-point sampling (they stand for response bases, not for real hospitals or fire stations). For each base and each target the travel time on the spanner is compared with the travel time on the full network at 17:00, ratio = d_H / d_G, at t = 2. After a disc fault the comparison is between H-F and G-F (bases and targets outside the fault). Two spanners are compared: the one built for the intact network and the fault-tolerant one of section 5l, built for a training family of faults. `benchmarks/emergency_response.py`.
 
@@ -422,7 +646,7 @@ On the intact network the ratio never exceeds t (the certificate). Under faults 
 
 Scope: one hour of the day, the parametric traffic model, disc faults, five bases per city.
 
-### 5q. More cities
+## 5q. More cities
 
 The twelve registry cities give a low-powered morphology test (section 5d). `benchmarks/more_cities.py` adds further real OpenStreetMap city cores (about 1.5 km radius; a city whose download fails is skipped, never replaced by a synthetic network) and pools them with the registry cities: 38 cities in total (26 added).
 
@@ -447,7 +671,7 @@ Spearman correlations with the morphology descriptors, 24 tests pooled; signific
 
 `bridge_pct` is, by construction, a lower bound on retention (an arc with no detour within ten times its travel time is forced for every t up to ten), so its correlation with retention is structural; `true_bridge_pct`, `mean_degree` and the other descriptors are the informative ones. Correlations are descriptive: the descriptors are correlated with each other, city cores are not independent draws from a population of cities, and the added cities are a convenience sample.
 
-### 5r. Metropolitan scale
+## 5r. Metropolitan scale
 
 Real OpenStreetMap networks at radii above 3.5 km (`python benchmarks/large_scale_run.py --dist ...`), every spanner certified.
 
@@ -461,7 +685,7 @@ Real OpenStreetMap networks at radii above 3.5 km (`python benchmarks/large_scal
 The largest network has 140434 edges.
 <!-- END:metro -->
 
-### 5s. How much does direction matter?
+## 5s. How much does direction matter?
 
 Each network is compared with its two-way version, in which every arc without a reverse arc gets one with the same hourly travel times; arcs that already have a reverse are unchanged. The two versions are different graphs, so percentages are of each graph's own arcs. `benchmarks/directedness.py`.
 
@@ -483,7 +707,7 @@ Relation to the share of one-way arcs across cities:
 
 Scope: the two-way version is a counterfactual (the same congestion on the added arcs), not a real network; the cities are a convenience sample.
 
-### 5t. Total street length and lightness
+## 5t. Total street length and lightness
 
 Street length, not the number of arcs, is what a road authority maintains. On physical street segments (a two-way street counts once; a segment is kept if any of its arcs is kept) this section reports the share of the street length kept, the lightness (kept length divided by the length of a minimum spanning tree of the segments, the standard spanner measure), and a lower bound for the length of any edge-subset spanner: the length of the segments that carry a forced arc. `benchmarks/lightness.py`.
 
@@ -496,7 +720,7 @@ Street length, not the number of arcs, is what a road authority maintains. On ph
 
 The lower bound is a bound on edge-subset spanners, as elsewhere; the minimum spanning tree is computed on the undirected segment graph, so lightness ignores one-way restrictions.
 
-### 5u. Does the processing order matter?
+## 5u. Does the processing order matter?
 
 The greedy construction depends on the order in which arcs are examined. Six orders are compared on every network, each result certified exactly and also pruned by the reverse-delete pass of section 5n: ascending maximum travel time (default), ascending mean, a betweenness-damped order, ascending free-flow time, random (several seeds, averaged) and, as a negative control, descending maximum. `benchmarks/edge_order.py`.
 
@@ -517,7 +741,7 @@ The greedy construction depends on the order in which arcs are examined. Six ord
 | 3 | temporal_mean | 4 | 90.02 | -0.34 | -0.99 to +0.01 | 89.01 |
 <!-- END:edge_order -->
 
-### 5v. All disc faults of one radius (exact)
+## 5v. All disc faults of one radius (exact)
 
 Section 5l samples faults. Here the family is every disc of radius r with its centre anywhere. The set of street segments removed by a disc depends only on which offset regions N_r(e) = {c : dist(c, e) <= r} contain its centre, so the continuous family has finitely many distinct scenarios, namely the distinct arc sets of the cells of the arrangement of these regions (computed with `shapely`). Three exact results follow at t = 2 (`benchmarks/all_discs.py`): (1) the area of centres for which the spanner built for the intact network fails the delay bound in G-F, and the worst scenario; (2) a spanner obtained by adding every violating arc of every scenario, which is a t-spanner of G-F at all 24 hours for every disc of the radius (adding arcs never breaks a satisfied pair, so one pass suffices; the result is re-verified from scratch); (3) the union over all scenarios of the arcs forced in G-F, a lower bound for any edge-subset spanner that is fault tolerant for the family.
 
@@ -588,7 +812,7 @@ In 26 of 26 rows with the strict definition (stretch after a fault equal to t) t
 
 Scope: discs of one radius per row (other radii and other shapes are separate families); a segment is removed if its stored polyline touches the disc; the guarantee holds for all centres except a set of measure zero (discs tangent to a polyline) and up to the polygonal approximation of the offset regions (relative error of the radius below 1e-3); area percentages assume a uniformly distributed centre over the filled footprint of the offset regions; the traffic profile is the parametric model.
 
-### 5w. Dose-response for one-way streets
+## 5w. Dose-response for one-way streets
 
 One-way arcs are made two-way gradually, in a fixed random order that is nested across doses, and the forced share and the retention are recomputed at each dose, over the original arcs (fixed denominator) and over all arcs. `benchmarks/oneway_dose.py`. Mean over 38 cities.
 
@@ -611,7 +835,7 @@ at t = 2 the forced share of the original arcs never increases with the dose in 
 
 Scope: a counterfactual (the reverse arc gets the same hourly travel times), one random order per city.
 
-### 5x. Disconnection or stretch? Single failures
+## 5x. Disconnection or stretch? Single failures
 
 For an arc e = (u, v), is there one street or one intersection whose removal leaves no directed u-to-v path in G-e? Such an arc is in every fault-tolerant spanner for any allowed stretch. Bridges have no alternative path at all; an intersection cut is an intersection that lies on every alternative path (a street that lies on every alternative path always implies such an intersection, so no separate street category is needed). `benchmarks/cut_structure.py`.
 
@@ -626,7 +850,7 @@ For an arc e = (u, v), is there one street or one intersection whose removal lea
 Across 4 cities, 64.6% to 97.2% of the arcs lose every path after some single street or intersection failure; the other 2.8% to 35.4% keep a path after any single failure. For the robust arcs, being forced under a fault (section 5v) can only come from path length, not from disconnection.
 <!-- END:cut_structure -->
 
-### 5y. Budget versus coverage
+## 5y. Budget versus coverage
 
 Guaranteeing the delay bound for every disc fault of a radius forces the whole network (sections 5v and 5x), so the worst-case definition is vacuous here. The exact scenario enumeration supports an average-case alternative: the share of fault positions (area of disc centres, assuming a uniform centre over the footprint) for which H-F is a t-spanner of G-F, as a function of the arcs added to the intact-network spanner. Distinct repair sets are added in decreasing order of area per arc, which gives a feasible trade-off curve (a lower bound on coverage at each size, exact at 100%), not an optimal one. `benchmarks/coverage_curve.py`.
 
@@ -647,7 +871,7 @@ Each cell is the share of all arcs (not of the spanner) that must be added to th
 
 ---
 
-### 5z. Extension: a certified backbone for response bases and critical sites
+## 5z. Extension: a certified backbone for response bases and critical sites
 
 The all-pairs spanner keeps most of the arcs of road networks (section 4). This extension, which complements sections
 5l, 5p, 5v, 5x and 5y, asks what
@@ -674,7 +898,7 @@ code is in `extensions/`, outputs in `results/extensions_final/`, tests in `test
 
 ---
 
-#### Additional findings (pocket cuts, optimality gap, congestion-free certificate)
+### Additional findings (pocket cuts, optimality gap, congestion-free certificate)
 
 **Pocket cuts.** Pairs with finite node-centred cut radius rho <= 300 m are pocket endpoints, not a general backbone weakness. Tehran: 54 pairs, all pockets (small side 2-12 nodes). Isfahan: 52 pairs, all pockets; 35 share one cut point (32.66174, 51.68397, rho ~ 236 m). In that group 34 of 35 pairs have the *base* inside the ~99-node pocket (base node 3181193706) and the destination on the large side. Over all 52 Isfahan pairs the base is on the small side in 34 and the destination in 18. No city cut separates two large sides; the "river bridge" hypothesis was rejected. Edge connectivity >= 3 does not imply protection, since a single intersection (node cut) can disconnect a pair.
 
@@ -701,185 +925,21 @@ Held-out test (100 discs) after repair: <= 3% failures. Size at mu = 2 is close 
 
 Synthetic travel-time multipliers (tt/free_flow): median 1.06-1.09, 95th percentile 1.38-1.87, 99th 1.70-2.86, max 5.14-5.56 (hour 17); hour 4 at most 1.10.
 
-## 5e. Figures
+![Backbone and certificate sizes](docs/assets/ext_size.png)
 
-![Certification on measured traffic](results/figures/fig1_certification_real_traffic.png)
-*Fig. 1. METR-LA and PEMS-BAY: edges kept and attained worst-edge stretch. Filled markers are certified; hollow markers violate the bound.*
+![Disjoint-pair baseline failures](docs/assets/ext_baseline_breaks.png)
 
-![Forced-edge lower bound](results/figures/fig2_forced_edge_bound.png)
-*Fig. 2. Theorem 2 lower bound vs. delay-bounded greedy retention (a) and the gap per city and t (b).*
+![Minimum disconnecting disc radius](docs/assets/ext_cut_radius.png)
 
-![Morphology matrices](results/figures/fig3_morphology_matrix.png)
-*Fig. 3. Spearman matrices with Benjamini-Hochberg-corrected significance, and retention vs. bridge share.*
+![Optimality gap on windows](docs/assets/ext_gap.png)
 
-![Baselines](results/figures/fig4_baselines.png)
-*Fig. 4. Joint construction vs. union of per-hour greedy spanners (a), general graphs vs. Baswana-Sen (b), classical lightness-stretch trade-off (c).*
+![Interval certificate size versus mu](docs/assets/ext_interval.png)
 
-![Forced edges on city street networks](results/figures/fig5_network_maps_t2.png)
-*Fig. 5. Forced edges (Theorem 2, blue), edges kept although not forced (green) and edges removed (red) at t = 2 on four OSM city cores.*
+<p align="center"><img src="docs/assets/disc_fault_demo.gif" width="420" alt="A disc fault moves over a synthetic road network; the route between base and site is re-computed or found disconnected"></p>
 
-![Twelve cities at 3.5 km](results/figures/fig7_scale_12cities.png)
-*Fig. 7. 3.5 km street networks of twelve cities: delay-bounded greedy retention against the forced-edge lower bound (a), and the gap in points (b). Every spanner is certified; the orange triangles are the static free-flow baseline, which is not.*
+<sub>Bar charts: values from the logged tables of this section (t = 1.5, hours 4 and 17, 3000 m graphs, synthetic travel times). Animation: synthetic network, illustrative only; it feeds no number. Regenerate with `python extensions/make_figures.py`.</sub>
 
-![Exact optimum on small instances](results/figures/fig8_optimality_gap.png)
-*Fig. 8. Exact optimum on small random time-varying digraphs: mean edges kept by the lower bound, the optimum, the greedy construction and the union baseline (a), and how many edges the greedy construction keeps beyond the optimum (b).*
-
-![Continuous-time guarantee](results/figures/fig9_offgrid_cost.png)
-*Fig. 9. Between the grid hours on METR-LA and PEMS-BAY: edges kept by three certificates (top), and the worst sampled stretch relative to the bound (bottom).*
-
-![Severity of the congestion model](results/figures/fig10_severity.png)
-*Fig. 10. Sensitivity to the severity of the congestion model: retention and lower bound at t = 1.5 and t = 2 (a, b), and the static free-flow baseline's violating edges (c).*
-
-![Certification matrix](results/figures/fig11_certification_matrix.png)
-*Fig. 11. Certification matrix on measured speeds: edges kept and certification result of four constructions for each t, on METR-LA and PEMS-BAY.*
-
-![Edge anatomy](results/figures/fig12_edge_anatomy.png)
-*Fig. 12. Anatomy of the street segments in the twelve cities: how much alternative each segment has, measured by the best detour at the worst hour relative to the segment's own cost.*
-
-![Construction cost](results/figures/fig13_scaling.png)
-*Fig. 13. Construction time and bounded-Dijkstra runs per edge on four growing subnetworks of the focus city (four points only; no claim about asymptotics is made).*
-
-Vector (PDF) versions of all figures are in `results/figures/`. Regenerate with `python benchmarks/make_figures.py` and `python benchmarks/make_figures_extra.py`; the banner, the pipeline diagram and the animation come from `python benchmarks/make_visuals.py`.
-
----
-
-## 5f. Continuous-time guarantee (off-grid robustness)
-
-Theorem 1 certifies the 24 grid hours. `benchmarks/offgrid_guarantee.py` implements two provable continuous-time constructions (Theorems 3 and 3b, derivations in the script docstring) based on the piecewise-linear profile `td_cost`. Theorem 3b uses a per-edge interpolation factor rho_e and certifies every time of day. Edges kept (%), measured speeds, sub-grid of 7.5 min:
-
-| Dataset | T | grid-only (Thm 1) | continuous-time (Thm 3b) | edges kept only because rho_e^2 >= T (%) | off-grid violations in sampled checks |
-|---|---|---|---|---|---|
-| METR-LA | 1.5 | 33.5 | 44.1 | 4.03 | 0 |
-| METR-LA | 2.0 | 28.1 | 30.8 | 0.00 | 0 |
-| METR-LA | 3.0 | 25.0 | 24.3 | 0.00 | 0 |
-| PEMS-BAY | 1.5 | 22.7 | 27.0 | 1.22 | 0 |
-| PEMS-BAY | 2.0 | 22.0 | 22.3 | 0.00 | 0 |
-| PEMS-BAY | 3.0 | 21.7 | 21.4 | 0.00 | 0 |
-
-The single global factor of Theorem 3 is feasible only at T = 3 on both datasets (rho = 1.176 / 1.173 even on a 3.75-minute sub-grid); the per-edge version removes that restriction. The sampled off-grid checks are empirical sanity checks; the guarantee is the theorem. Raw results: `results/benchmarks/offgrid_guarantee_metrla.csv`, `offgrid_guarantee_pemsbay.csv`.
-
-```bash
-python benchmarks/offgrid_guarantee.py --dataset metrla  --speeds METR-LA.csv  --T 1.5 2.0 3.0
-python benchmarks/offgrid_guarantee.py --dataset pemsbay --speeds PEMS-BAY.csv --T 1.5 2.0 3.0
-```
-
----
-
-## 5i. Sensitivity to congestion severity
-
-Generated by `scripts/render_severity_section.py` from `results/benchmarks/severity_sensitivity.csv` (`python benchmarks/severity_sensitivity.py`; cities: Cairo, Isfahan, Manhattan, Tokyo). The excess delay of every edge is rescaled, tt_k(h) = tt_ff (1 + k (tt(h)/tt_ff - 1)); k = 1 is the original model. Measured peak/off-peak slowdowns are 1.34-1.38x on freeways and 2.07x on Manhattan streets against 1.50x for the model's representative edge; k = 2.14 reproduces the Manhattan slowdown for that edge.
-
-| Severity factor k | Mean per-edge max/min travel-time ratio | t | Delay-bounded kept (%) | Forced lower bound (%) | Static free-flow kept (%) | Static free-flow uncertified (cities) | Mean violating edges, static free-flow | Delay-bounded certified in all cities |
-|---|---|---|---|---|---|---|---|---|
-| 0.5 | 1.20 | 1.5 | 96.0 | 95.8 | 95.0 | 4 of 4 | 17 | yes |
-| 0.5 | 1.20 | 2 | 93.1 | 92.0 | 92.1 | 4 of 4 | 23 | yes |
-| 1 | 1.39 | 1.5 | 96.5 | 96.3 | 95.0 | 4 of 4 | 29 | yes |
-| 1 | 1.39 | 2 | 93.8 | 92.8 | 92.1 | 4 of 4 | 37 | yes |
-| 1.5 | 1.59 | 1.5 | 96.9 | 96.8 | 95.0 | 4 of 4 | 38 | yes |
-| 1.5 | 1.59 | 2 | 94.2 | 93.3 | 92.1 | 4 of 4 | 48 | yes |
-| 2.14 | 1.84 | 1.5 | 97.1 | 97.0 | 95.0 | 4 of 4 | 44 | yes |
-| 2.14 | 1.84 | 2 | 94.6 | 93.7 | 92.1 | 4 of 4 | 58 | yes |
-
-Means are over the listed cities. The static free-flow baseline does not depend on k (it ignores congestion), so its retention is constant while its violations are measured against the rescaled profile.
-
----
-
-## 5h. Congestion model vs measured street speeds (NYC)
-
-Generated by `scripts/nyc_multi_borough.py` from the NYC DOT traffic-speed feed (dataset `i4gi-tjb9`, 2026-09-01 to 2026-10-01, weekdays only) and `results/congestion_shape_validation_<borough>.json`. The model's peak/off-peak slowdown for its representative edge is 1.50x.
-
-| Borough | Weekdays | Pearson r (95% CI) | Spearman rho | Measured peak/off-peak slowdown | Slowest / fastest hour |
-|---|---|---|---|---|---|
-| Manhattan | 20 | 0.69 (0.61 to 0.74) | 0.76 | 2.07x | 17:00 / 5:00 |
-| Brooklyn | 20 | 0.84 (0.81 to 0.87) | 0.87 | 1.84x | 17:00 / 4:00 |
-
-![Model vs measured street speeds](results/figures/fig6_nyc_shape.png)
-
-This is a shape comparison for one month; it is not a calibration of congestion severity (see section 5i for sensitivity to severity).
-
----
-
-## 5j. Gap to the exact optimum on small instances
-
-On road networks the optimum is out of reach, so the quality of the greedy construction is measured where it can be computed exactly: random time-varying digraphs small enough for an exhaustive search over subgraphs. This says nothing about road-network size or structure; it shows how far the construction can be from the best possible subgraph when the answer is known.
-
-<!-- BEGIN:optimality -->
-| t | Instances | Exact optimum (edges, mean) | Forced edges (Theorem 2, mean) | Greedy (mean) | Union of per-hour greedy (mean) | Instances where greedy is optimal | Largest greedy excess (edges) |
-|---|---|---|---|---|---|---|---|
-| 1.1 | 265 | 15.72 | 15.72 | 15.72 | 15.73 | 99.6% | 1 |
-| 1.5 | 265 | 14.57 | 14.54 | 14.62 | 14.90 | 95.1% | 2 |
-| 2 | 265 | 13.09 | 12.89 | 13.33 | 14.40 | 77.4% | 3 |
-| 3 | 265 | 11.02 | 10.06 | 11.87 | 14.02 | 38.9% | 4 |
-
-Random strongly connected time-varying digraphs with 5 to 9 nodes and 10 to 26 edges (mean 16.5); 265 instances per t. The optimum is the fewest edges of any subgraph that satisfies the all-pairs, all-hours bound, found by exhaustive search. Source: `results/benchmarks/optimality_gap_raw.csv` (`python benchmarks/optimality_gap.py`).
-<!-- END:optimality -->
-
-The greedy construction is never smaller than the optimum and the optimum is never smaller than the forced-edge bound (both checked on every row). The excess of the greedy construction grows with `t`: it is rare at small `t`, where almost all edges are forced, and common at large `t`, where there is slack to choose among.
-
----
-
-## 5g. Larger radius (3.5 km)
-
-Generated by `scripts/update_readme_from_results.py` from `results/benchmarks/large_scale_3500m.csv` (`python benchmarks/large_scale_run.py --dist 3500`). Real OpenStreetMap networks only; the delay-bounded spanner is certified in every row.
-
-| City | Nodes | Edges | t | Delay-bounded kept (%) | Forced lower bound (%) | Static free-flow kept (%) | Static free-flow certified | Union of per-hour greedy kept (%) |
-|---|---|---|---|---|---|---|---|---|
-| Isfahan | 27646 | 57209 | 1.5 | 98.7 | 98.7 | 98.5 | no |  |
-| Isfahan | 27646 | 57209 | 2 | 97.8 | 97.4 | 97.6 | no | 97.9 |
-| Isfahan | 27646 | 57209 | 3 | 96.1 | 94.5 | 95.9 | no |  |
-| Tokyo | 7596 | 18938 | 1.5 | 95.9 | 95.7 | 95.0 | no |  |
-| Tokyo | 7596 | 18938 | 2 | 92.0 | 90.2 | 90.6 | no | 92.6 |
-| Tokyo | 7596 | 18938 | 3 | 85.0 | 75.9 | 83.8 | no |  |
-| Manhattan | 2637 | 5583 | 1.5 | 96.8 | 96.6 | 94.0 | no |  |
-| Manhattan | 2637 | 5583 | 2 | 92.6 | 89.8 | 89.2 | no | 93.9 |
-| Manhattan | 2637 | 5583 | 3 | 86.5 | 77.5 | 83.8 | no |  |
-| Mashhad | 5707 | 13334 | 1.5 | 96.2 | 95.6 | 95.2 | no |  |
-| Mashhad | 5707 | 13334 | 2 | 91.5 | 88.1 | 90.2 | no | 93.4 |
-| Mashhad | 5707 | 13334 | 3 | 85.4 | 77.7 | 84.4 | no |  |
-| Qom | 11999 | 28118 | 1.5 | 96.2 | 95.5 | 95.2 | no |  |
-| Qom | 11999 | 28118 | 2 | 91.1 | 87.9 | 90.1 | no | 92.3 |
-| Qom | 11999 | 28118 | 3 | 85.6 | 78.5 | 84.8 | no |  |
-| Tehran | 13709 | 26241 | 1.5 | 98.1 | 97.8 | 97.7 | no |  |
-| Tehran | 13709 | 26241 | 2 | 96.4 | 95.1 | 95.8 | no | 96.9 |
-| Tehran | 13709 | 26241 | 3 | 93.9 | 90.4 | 93.3 | no |  |
-| Shiraz | 10470 | 22673 | 1.5 | 97.1 | 96.6 | 96.5 | no |  |
-| Shiraz | 10470 | 22673 | 2 | 94.7 | 92.9 | 94.0 | no | 95.4 |
-| Shiraz | 10470 | 22673 | 3 | 91.7 | 88.0 | 91.2 | no |  |
-| Yazd | 14611 | 32883 | 1.5 | 97.7 | 97.4 | 97.3 | no |  |
-| Yazd | 14611 | 32883 | 2 | 95.2 | 93.9 | 94.7 | no | 95.8 |
-| Yazd | 14611 | 32883 | 3 | 91.6 | 88.0 | 91.1 | no |  |
-| Melbourne | 7281 | 15226 | 1.5 | 97.2 | 96.9 | 96.4 | no |  |
-| Melbourne | 7281 | 15226 | 2 | 94.5 | 93.0 | 93.4 | no | 95.1 |
-| Melbourne | 7281 | 15226 | 3 | 90.2 | 86.0 | 89.2 | no |  |
-| Cairo | 17902 | 43107 | 1.5 | 97.8 | 97.5 | 97.4 | no |  |
-| Cairo | 17902 | 43107 | 2 | 94.0 | 91.7 | 93.4 | no | 95.0 |
-| Cairo | 17902 | 43107 | 3 | 87.8 | 80.7 | 87.1 | no |  |
-| Barcelona | 4632 | 8570 | 1.5 | 97.7 | 97.5 | 97.0 | no |  |
-| Barcelona | 4632 | 8570 | 2 | 95.9 | 95.0 | 95.2 | no | 96.5 |
-| Barcelona | 4632 | 8570 | 3 | 92.5 | 88.5 | 91.2 | no |  |
-| Amsterdam | 5977 | 13270 | 1.5 | 94.2 | 93.1 | 93.4 | no |  |
-| Amsterdam | 5977 | 13270 | 2 | 91.0 | 87.8 | 90.2 | no | 92.0 |
-| Amsterdam | 5977 | 13270 | 3 | 86.7 | 79.6 | 85.9 | no |  |
-
----
-
-## 5k. Scaling
-
-How the construction behaves as the network grows. Time is measured on thinned Delaunay networks of increasing size and, where OpenStreetMap could be fetched, on real networks of increasing radius; the machine-independent work (bounded-Dijkstra probes and the nodes they settle) is recorded next to it. If the nodes settled per probe stay bounded while the network grows, the construction cannot be worse than linear in the number of edges.
-
-<!-- BEGIN:scaling -->
-| Networks | Runs | Edges | Largest run | Time exponent (95% bootstrap interval) | Nodes settled per probe | Probes per edge |
-|---|---|---|---|---|---|---|
-| synthetic (thinned Delaunay) | 7 | 2,522 to 2,589,656 | 85.4 s at 2,589,656 edges | 1.09 (1.07 to 1.10) | 5.9 to 6.2 | 4.46 to 4.59 |
-| real (OpenStreetMap) | 18 | 1,110 to 180,157 | 15.0 s at 180,157 edges | 1.15 (1.05 to 1.27) | 7.3 to 29.8 | 1.41 to 3.66 |
-
-The exponent is the slope of log time on log edges at t = 2; settled nodes and probes are counted by a replica that is checked against the library on every row. Source: `results/benchmarks/scaling_large.csv` (`python benchmarks/scaling_large.py`).
-<!-- END:scaling -->
-
-![Scaling study](results/figures/fig14_scaling_large.png)
-*Fig. 14. Scaling of the construction: time against edges with fitted exponents (a), nodes settled per probe (b) and probes per edge (c).*
-
----
+**Calibration of mu.** The measured borough-mean peak/off-peak slowdown of NYC street speeds is 1.84x (Brooklyn) to 2.07x (Manhattan) (section 5h). mu = 2 is therefore of the order of the borough-mean slowdown, but per-edge multipliers were not measured; mu = 2 is not a calibrated worst case and does not cover the synthetic-model maximum (about 5.5).
 
 ## 6. Reproduce
 
@@ -982,6 +1042,8 @@ Status of every script in `extensions/` (main / support / exploratory / supersed
 - Twelve cities is enough for a directional generalization claim, not a definitive one — see §5.
 - Sparsification on road networks is modest (roughly 93-99% of edges retained at t = 1.5 on the OSM cities): most road edges have no short alternative path, so an edge-wise t-spanner cannot remove them.
 - On OD-pair dilation (12 cities; 30 sources x 30 targets x 5 repeats per city) the matched-density betweenness control has a larger worst-OD dilation than the construction in 11 of 12 cities (advantage ratio above 1); the ratio is below 1 in Melbourne (0.88); the city-level test in the report gives p = 0.001221 (`results/crosscity_table.md`). The guarantee is the certificate; this comparison is secondary and depends on the choice of the matched control.
+- No theorem characterises which pairs are protectable against disc faults; protectability is determined empirically through the minimum cut radius (section 5z). Pairs with a finite cut radius of at most 300 m are endpoints of small pockets, so the guarantee is conditional on the pair surviving in G minus F.
+- Hourly travel times of the base-to-site backbone are synthetic (hours 4 and 17); the interval certificate holds for a stated multiplier mu only, and the synthetic maximum (about 5.5) exceeds mu = 2.
 - The union of per-hour static greedy spanners is also certified; the advantage of the joint construction over it is small (see §5b).
 
 ---
