@@ -23,3 +23,5 @@ Labels: **main** = results reported in README section 5z; **support** = library 
 Result files `results/extensions_final/e1*`, `e4*`, `e5*` come from superseded scripts and are not comparable with `e6*`, `e7c*`, `cuts_*`, `gap_*`.
 
 `make_figures.py` (support): figures and the synthetic disc-fault animation for README section 5z; values are copied from the logged tables.
+
+`make_figures.py` (support): figures and the synthetic disc-fault animation for README section 5z; values are copied from the logged tables.
