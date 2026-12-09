@@ -920,6 +920,8 @@ If Overpass/OSMnx is unreachable, the pipeline transparently falls back to the d
 │   ├── test_certificate.py        # unit tests: positive/negative controls + independent Dijkstra cross-check
 │   ├── test_verify_results.py     # negative controls proving the verifier itself catches injected errors
 │   └── test_congestion_shape.py   # unit tests + negative controls for the congestion-shape validator
+├── extensions/                    # base-to-site backbone, structural analysis, optimality gap (see docs/CODE_STATUS.md)
+├── docs/                          # EXTENSIONS.md, CODE_STATUS.md, theorem notes, literature notes
 ├── tools/
 │   ├── make_algorithm_animation.py  # regenerates assets/algorithm_demo.gif from the real algorithm
 │   └── validate_congestion_shape.py # shape-only check of the congestion model vs measured NYC DOT speeds (results in section 5h)
@@ -942,6 +944,8 @@ If Overpass/OSMnx is unreachable, the pipeline transparently falls back to the d
 ```
 
 ---
+
+Status of every script in `extensions/` (main / support / exploratory / superseded): [`docs/CODE_STATUS.md`](docs/CODE_STATUS.md).
 
 ## Claims and evidence
 

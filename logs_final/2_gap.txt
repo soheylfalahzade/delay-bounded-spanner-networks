@@ -1,0 +1,16 @@
+Yazd
+[cache] loaded 'Yazd' from Yazd_08afd78eaadbd933.pkl (11580 nodes / 26028 edges, fetched 2026-12-06T20:29:50Z); pass --refresh-cache to refetch.
+  window: 1739 nodes, 3910 arcs, 4 sites
+{'city': 'Yazd', 'hour': 17, 't': 1.5, 'radius': 150.0, 'window_nodes': 1739, 'window_arcs': 3910, 'sites': 4, 'constraints': 1234, 'flow_vars': 1228227, 'unrepaired_backbone': 56, 'greedy_certified': 219, 'milp_status': 1, 'milp_sec': 302.4, 'lower_bound': None}
+Tehran
+[cache] loaded 'Tehran' from Tehran_eaa8063e9c4534e7.pkl (9958 nodes / 18905 edges, fetched 2026-12-06T20:36:19Z); pass --refresh-cache to refetch.
+  window: 500 nodes, 946 arcs, 8 sites
+{'city': 'Tehran', 'hour': 17, 't': 1.5, 'radius': 150.0, 'window_nodes': 500, 'window_arcs': 946, 'sites': 8, 'constraints': 681, 'flow_vars': 132470, 'unrepaired_backbone': 64, 'greedy_certified': 220, 'milp_status': 0, 'milp_sec': 158.3, 'lower_bound': 161, 'milp_solution': 161, 'milp_solution_feasible_for_true_constraints': True, 'exact_optimum': 161, 'greedy_over_lower_bound': 1.366}
+Manhattan
+[cache] loaded 'Manhattan' from Manhattan_ab0a494eb5e443dc.pkl (1702 nodes / 3496 edges, fetched 2026-12-06T20:58:12Z); pass --refresh-cache to refetch.
+  window: 125 nodes, 225 arcs, 8 sites
+{'city': 'Manhattan', 'hour': 17, 't': 1.5, 'radius': 150.0, 'window_nodes': 125, 'window_arcs': 225, 'sites': 8, 'constraints': 198, 'flow_vars': 8156, 'unrepaired_backbone': 32, 'greedy_certified': 69, 'milp_status': 0, 'milp_sec': 0.1, 'lower_bound': 60, 'milp_solution': 60, 'milp_solution_feasible_for_true_constraints': True, 'exact_optimum': 60, 'greedy_over_lower_bound': 1.15}
+Tokyo
+[cache] loaded 'Tokyo' from Tokyo_86636816abd23100.pkl (5482 nodes / 13566 edges, fetched 2026-12-06T21:02:11Z); pass --refresh-cache to refetch.
+  window: 404 nodes, 923 arcs, 8 sites
+{'city': 'Tokyo', 'hour': 17, 't': 1.5, 'radius': 150.0, 'window_nodes': 404, 'window_arcs': 923, 'sites': 8, 'constraints': 1249, 'flow_vars': 383764, 'unrepaired_backbone': 78, 'greedy_certified': 208, 'milp_status': 0, 'milp_sec': 118.0, 'lower_bound': 165, 'milp_solution': 165, 'milp_solution_feasible_for_true_constraints': True, 'exact_optimum': 165, 'greedy_over_lower_bound': 1.261}
