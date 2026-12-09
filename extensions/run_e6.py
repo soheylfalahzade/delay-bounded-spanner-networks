@@ -25,6 +25,7 @@ STATIC = os.environ.get("STATIC", "0") == "1"   # congestion-free interval model
 MU = float(os.environ.get("MU", "1.0"))          # certify for ANY weights in [ff, MU*ff]  ==> static stretch TS/MU
 if STATIC:
     TS = TS / MU
+    FAULT_HOURS = (17,)   # hours are identical in the congestion-free mode
 N_HELD = 100
 
 

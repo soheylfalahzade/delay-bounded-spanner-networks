@@ -670,6 +670,33 @@ code is in `extensions/`, outputs in `results/extensions_final/`, tests in `test
 
 ---
 
+#### Additional findings (pocket cuts, optimality gap, congestion-free certificate)
+
+**Pocket cuts.** Pairs with finite node-centred cut radius rho <= 300 m are pocket endpoints, not a general backbone weakness. Tehran: 54 pairs, all pockets (small side 2-12 nodes). Isfahan: 52 pairs, all pockets; 35 share one cut point (32.66174, 51.68397, rho ~ 236 m). In that group 34 of 35 pairs have the *base* inside the ~99-node pocket (base node 3181193706) and the destination on the large side. Over all 52 Isfahan pairs the base is on the small side in 34 and the destination in 18. No city cut separates two large sides; the "river bridge" hypothesis was rejected. Edge connectivity >= 3 does not imply protection, since a single intersection (node cut) can disconnect a pair.
+
+**Optimality gap on windows** (800 m windows, 8 destinations, one base, hour 17, t = 1.5, R = 150 m; MILP solved to optimality, exact optimum). Greedy repair vs. exact optimum, and after reverse-delete pruning (best of two orders):
+
+| City | window nodes | greedy | pruned | exact optimum | greedy/opt | pruned/opt |
+|---|---|---|---|---|---|---|
+| Manhattan | 125 | 69 | 63 | 60 | 1.15 | 1.05 |
+| Tokyo | 404 | 208 | 182 | 165 | 1.26 | 1.10 |
+| Tehran | 500 | 220 | 183 | 161 | 1.37 | 1.14 |
+
+Limits: small windows, one base, one hour, one radius. Yazd window too large for MILP within the time limit.
+
+**Congestion-free interval certificate** (weights anywhere in [ff, mu*ff]; sufficient condition equals static stretch t/mu on free-flow time; t = 3, R = 150 m; certificate edge counts for mu = 1 / 1.5 / 2 / 3):
+
+| City | certificate edges | backbone edges | baseline |
+|---|---|---|---|
+| Cairo | 1024 / 1024 / 1040 / 1546 | 332 | 748 |
+| Manhattan | 859 / 856 / 912 / 1091 | 393 / 472 / 486 / 652 | 951 |
+| Tokyo | 1591 / 1644 / 1691 / 2220 | 637 / 640 / 676 / 758 | 1436 |
+| Yazd | 1368 / 1368 / 1370 / 1730 | 378 | 687 |
+
+Held-out test (100 discs) after repair: <= 3% failures. Size at mu = 2 is close to the hourly synthetic certificate at t = 1.5. mu = 2 does not cover the synthetic-model maximum (~5.5) or the Manhattan 99th percentile (2.86); mu must be calibrated from measured data.
+
+Synthetic travel-time multipliers (tt/free_flow): median 1.06-1.09, 95th percentile 1.38-1.87, 99th 1.70-2.86, max 5.14-5.56 (hour 17); hour 4 at most 1.10.
+
 ## 5e. Figures
 
 ![Certification on measured traffic](results/figures/fig1_certification_real_traffic.png)
