@@ -19,3 +19,6 @@ data_archive/
 *.log
 cache/
 logs/
+publish_extensions.sh
+results/poi_cache/
+*_log.txt
