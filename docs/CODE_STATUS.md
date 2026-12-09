@@ -24,4 +24,3 @@ Result files `results/extensions_final/e1*`, `e4*`, `e5*` come from superseded s
 
 `make_figures.py` (support): figures and the synthetic disc-fault animation for README section 5z; values are copied from the logged tables.
 
-`make_figures.py` (support): figures and the synthetic disc-fault animation for README section 5z; values are copied from the logged tables.
