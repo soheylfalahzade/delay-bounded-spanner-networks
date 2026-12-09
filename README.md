@@ -658,11 +658,15 @@ On six OpenStreetMap cities (3000 m graphs, bases = OSM fire/ambulance stations,
 schools), the base-to-site backbone has 1-15% of the arcs. A certificate valid for every node-centred disc of radius 150
 or 300 m costs 1.9-3.8 times the unrepaired backbone (3.4-31% of the arcs) and had 0-2 failures on 100 held-out discs.
 A greedy arc-disjoint-pair heuristic is 0.8-1.9 times as expensive as the certificate and fails on 1-16% of the disc
-faults. Between 1% and 18% of the pairs (60% in Isfahan, cause unverified) can be disconnected by some disc of at most
-300 m and are outside the guarantee; the vertex cut, not the arc cut, is the binding one.
+faults. Between 1% and 18% of the pairs (60% in Isfahan) can be disconnected by some disc of at most
+300 m and are outside the guarantee; the vertex cut, not the arc cut, is the binding one. These pairs are endpoints of
+small pockets of the network (2-12 nodes in Tehran; one ~99-node pocket around a base in Isfahan, shared by 35 of its
+52 cut pairs), not a general weakness of the backbone. On 800 m windows the greedy repair is 1.15-1.37 times the exact
+optimum (MILP), and 1.05-1.14 times after reverse-delete pruning. For travel times anywhere in [free-flow, mu x free-flow]
+the certificate reduces to a static stretch of t/mu; sizes are in the subsection below.
 
 **Limits:** hourly travel times are the repository's synthetic model (only hours 4 and 17 are certified), one direction,
-a greedy upper bound without a lower bound, few bases per city because OSM tagging is incomplete, and a fault family
+a greedy upper bound (exact lower bound only on small windows), few bases per city because OSM tagging is incomplete, and a fault family
 of node-centred discs. Runs on the 1500 m crops are superseded because the crop removes by-pass routes.
 
 Definitions, construction, all tables, limitations and the exact commands are in [`docs/EXTENSIONS.md`](docs/EXTENSIONS.md);
