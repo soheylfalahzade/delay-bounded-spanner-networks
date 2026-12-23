@@ -1,0 +1,113 @@
+{
+ "city": "Tehran",
+ "alpha": 0.1,
+ "synthetic": true,
+ "arcs": 711,
+ "models": {
+  "moe_mondrian": {
+   "coverage": 0.8921823722456633,
+   "coverage_by_tier": {
+    "collector": 0.8823611111111112,
+    "local": 0.8218702865761689,
+    "arterial": 0.9637666666666667
+   },
+   "mean_log_width": 0.4006784444713558,
+   "mae_log": 0.04408959538349888,
+   "sec": 4.483935117721558
+  },
+  "single_global": {
+   "coverage": 0.8942803563056728,
+   "coverage_by_tier": {
+    "collector": 0.8615277777777777,
+    "local": 0.854864253393665,
+    "arterial": 0.9605666666666666
+   },
+   "mean_log_width": 0.3928198719505547,
+   "mae_log": 0.043750934547912554,
+   "sec": 4.828413963317871
+  },
+  "single_tier_mondrian": {
+   "coverage": 0.8915025785278949,
+   "coverage_by_tier": {
+    "collector": 0.8972569444444444,
+    "local": 0.8939291101055806,
+    "arterial": 0.8838333333333332
+   },
+   "mean_log_width": 0.3797868035958897,
+   "mae_log": 0.043750934547912554,
+   "sec": 4.8178932666778564
+  }
+ },
+ "spanners": [
+  {
+   "t": 1.5,
+   "method": "point_on_true_profile",
+   "retention": 0.8649789029535865,
+   "violating_arc_share": 0.29375000000000007,
+   "draws_fully_certified": 0.0
+  },
+  {
+   "t": 1.5,
+   "method": "point_on_moe_prediction",
+   "retention": 0.8382559774964838,
+   "violating_arc_share": 0.4034782608695652,
+   "draws_fully_certified": 0.0
+  },
+  {
+   "t": 1.5,
+   "method": "robust_moe_mondrian",
+   "retention": 0.9549929676511955,
+   "violating_arc_share": 0.00625,
+   "draws_fully_certified": 0.8
+  },
+  {
+   "t": 1.5,
+   "method": "robust_single_global",
+   "retention": 0.9718706047819972,
+   "violating_arc_share": 0.0,
+   "draws_fully_certified": 1.0
+  },
+  {
+   "t": 1.5,
+   "method": "robust_single_tier_mondrian",
+   "retention": 0.9549929676511955,
+   "violating_arc_share": 0.0125,
+   "draws_fully_certified": 0.8
+  },
+  {
+   "t": 2.0,
+   "method": "point_on_true_profile",
+   "retention": 0.7777777777777778,
+   "violating_arc_share": 0.22911392405063288,
+   "draws_fully_certified": 0.0
+  },
+  {
+   "t": 2.0,
+   "method": "point_on_moe_prediction",
+   "retention": 0.7468354430379747,
+   "violating_arc_share": 0.3266666666666667,
+   "draws_fully_certified": 0.0
+  },
+  {
+   "t": 2.0,
+   "method": "robust_moe_mondrian",
+   "retention": 0.8607594936708861,
+   "violating_arc_share": 0.018181818181818184,
+   "draws_fully_certified": 0.0
+  },
+  {
+   "t": 2.0,
+   "method": "robust_single_global",
+   "retention": 0.8621659634317862,
+   "violating_arc_share": 0.024489795918367346,
+   "draws_fully_certified": 0.0
+  },
+  {
+   "t": 2.0,
+   "method": "robust_single_tier_mondrian",
+   "retention": 0.8663853727144867,
+   "violating_arc_share": 0.02526315789473684,
+   "draws_fully_certified": 0.0
+  }
+ ]
+}

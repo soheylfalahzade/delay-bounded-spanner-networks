@@ -1,0 +1,80 @@
+[
+ {
+  "city": "Yazd",
+  "n": 3093,
+  "m": 6806,
+  "bases": 1,
+  "targets": 26,
+  "t": 1.5,
+  "backbone": 0.051131354687040845,
+  "arcs_whose_failure_breaks": 0.8045977011494253,
+  "broken_pair_share": 0.09228558797524315,
+  "repaired_retention": 0.1173964149280047,
+  "residual_broken_after_repair": 0
+ },
+ {
+  "city": "Tehran",
+  "n": 2131,
+  "m": 4026,
+  "bases": 3,
+  "targets": 103,
+  "t": 1.5,
+  "backbone": 0.211872826626925,
+  "arcs_whose_failure_breaks": 0.5814771395076201,
+  "broken_pair_share": 0.019324523763454324,
+  "repaired_retention": 0.33954297069051165,
+  "residual_broken_after_repair": 0
+ },
+ {
+  "city": "Isfahan",
+  "n": 3818,
+  "m": 7302,
+  "bases": 1,
+  "targets": 43,
+  "t": 1.5,
+  "backbone": 0.04806902218570255,
+  "arcs_whose_failure_breaks": 0.8233618233618234,
+  "broken_pair_share": 0.07645928576161135,
+  "repaired_retention": 0.11887154204327581,
+  "residual_broken_after_repair": 0
+ },
+ {
+  "city": "Manhattan",
+  "n": 565,
+  "m": 1110,
+  "bases": 6,
+  "targets": 72,
+  "t": 1.5,
+  "backbone": 0.38738738738738737,
+  "arcs_whose_failure_breaks": 0.5930232558139535,
+  "broken_pair_share": 0.014526808785529716,
+  "repaired_retention": 0.6387387387387388,
+  "residual_broken_after_repair": 0
+ },
+ {
+  "city": "Tokyo",
+  "n": 1561,
+  "m": 3746,
+  "bases": 3,
+  "targets": 99,
+  "t": 1.5,
+  "backbone": 0.17138280832888414,
+  "arcs_whose_failure_breaks": 0.7009345794392523,
+  "broken_pair_share": 0.019735254937747148,
+  "repaired_retention": 0.3627869727709557,
+  "residual_broken_after_repair": 0
+ },
+ {
+  "city": "Cairo",
+  "n": 2503,
+  "m": 5790,
+  "bases": 1,
+  "targets": 22,
+  "t": 1.5,
+  "backbone": 0.044386873920552676,
+  "arcs_whose_failure_breaks": 0.953307392996109,
+  "broken_pair_share": 0.14662186062964272,
+  "repaired_retention": 0.1229706390328152,
+  "residual_broken_after_repair": 0
+ }
+]

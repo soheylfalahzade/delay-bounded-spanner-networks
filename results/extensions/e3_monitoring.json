@@ -1,0 +1,92 @@
+[
+ {
+  "city": "Yazd",
+  "graph": "full",
+  "nodes": 116,
+  "arcs": 431,
+  "coverable": 411,
+  "dem_monitors": 54,
+  "dem_covered_all": true,
+  "incident_cover": 69
+ },
+ {
+  "city": "Yazd",
+  "graph": "allpairs_t2",
+  "nodes": 116,
+  "arcs": 336,
+  "coverable": 336,
+  "dem_monitors": 34,
+  "dem_covered_all": true,
+  "incident_cover": 63
+ },
+ {
+  "city": "Yazd",
+  "graph": "terminal_k5_t2",
+  "nodes": 116,
+  "arcs": 191,
+  "coverable": 191,
+  "dem_monitors": 55,
+  "dem_covered_all": true,
+  "incident_cover": 57
+ },
+ {
+  "city": "Manhattan",
+  "graph": "full",
+  "nodes": 117,
+  "arcs": 442,
+  "coverable": 430,
+  "dem_monitors": 53,
+  "dem_covered_all": true,
+  "incident_cover": 61
+ },
+ {
+  "city": "Manhattan",
+  "graph": "allpairs_t2",
+  "nodes": 117,
+  "arcs": 375,
+  "coverable": 374,
+  "dem_monitors": 39,
+  "dem_covered_all": true,
+  "incident_cover": 52
+ },
+ {
+  "city": "Manhattan",
+  "graph": "terminal_k5_t2",
+  "nodes": 117,
+  "arcs": 189,
+  "coverable": 189,
+  "dem_monitors": 56,
+  "dem_covered_all": true,
+  "incident_cover": 54
+ },
+ {
+  "city": "Tehran",
+  "graph": "full",
+  "nodes": 121,
+  "arcs": 517,
+  "coverable": 500,
+  "dem_monitors": 55,
+  "dem_covered_all": true,
+  "incident_cover": 72
+ },
+ {
+  "city": "Tehran",
+  "graph": "allpairs_t2",
+  "nodes": 121,
+  "arcs": 374,
+  "coverable": 374,
+  "dem_monitors": 33,
+  "dem_covered_all": true,
+  "incident_cover": 62
+ },
+ {
+  "city": "Tehran",
+  "graph": "terminal_k5_t2",
+  "nodes": 121,
+  "arcs": 220,
+  "coverable": 220,
+  "dem_monitors": 52,
+  "dem_covered_all": true,
+  "incident_cover": 60
+ }
+]
