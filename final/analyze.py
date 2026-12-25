@@ -16,9 +16,11 @@ def spread(x):
 
 def main():
     out = []
-    for run in sorted(glob.glob(os.path.join(RES, "final*", "all_results.csv"))):
-        name = os.path.basename(os.path.dirname(run))
-        df = pd.read_csv(run)
+    runs = {os.path.basename(os.path.dirname(f)): pd.read_csv(f) for f in
+            sorted(glob.glob(os.path.join(RES, "final*", "all_results.csv")))}
+    if {"final_multi", "final_large"} <= set(runs):  # all OSM networks, rho = 150 m
+        runs["osm_all"] = pd.concat([runs["final_multi"], runs["final_large"]])
+    for name, df in runs.items():
         sp = df[df.part == "spanner"]
         for t, g in sp.groupby("t"):
             w = g.pivot_table(index="network", columns="method", values="kept_pct")
@@ -40,6 +42,8 @@ def main():
     shares = []
     for f in glob.glob(os.path.join(RES, "roundtrip", "frontier", "*.csv")):
         d = pd.read_csv(f)
+        if d.network.iloc[0] == "metrla" or d.network.iloc[0].startswith("synthetic"):
+            continue  # OSM networks only
         for t, g in d.groupby("t"):
             k = g.sort_values("beta").kept_pct.to_numpy()
             if len(k) == 5 and k[0] > k[-1]:  # beta/t = 1, 1.5, 2, 3, uncapped
@@ -48,7 +52,7 @@ def main():
                                        share=100 * (k[0] - k[i]) / (k[0] - k[-1])))
     if shares:
         for (t, factor), g in pd.DataFrame(shares).groupby(["t", "factor"]):
-            out.append(dict(run="frontier", t=t, item=f"share_beta_{factor:g}t_pct",
+            out.append(dict(run="frontier_osm", t=t, item=f"share_beta_{factor:g}t_pct",
                             n=len(g), value=spread(g.share)))
     table = pd.DataFrame(out)
     table.to_csv(os.path.join(RES, "ANALYSIS.csv"), index=False)
