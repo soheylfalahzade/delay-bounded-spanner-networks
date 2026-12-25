@@ -207,7 +207,7 @@ def violated_discs(net, keep, t, faults):
 
 # --- jobs ---------------------------------------------------------------------
 def run_job(job):
-    tag, source, t, rho, out = job
+    tag, source, t, rho, out, parts = job
     target = os.path.join(out, "jobs", f"{tag}_t{t}.json")
     if os.path.exists(target):
         return f"skip {tag} t={t}"
@@ -219,8 +219,8 @@ def run_job(job):
         rows.append(dict(network=tag, nodes=net.n, arcs=net.m, t=t, part=part,
                          method=method, kept_pct=100 * float(keep.mean()), **extra))
 
-    one = reverse_delete(net, t, "oneway")
-    for mode in MODES:
+    one = reverse_delete(net, t, "oneway") if "spanner" in parts else None
+    for mode in MODES if "spanner" in parts else ():
         keep = one if mode == "oneway" else reverse_delete(net, t, mode, one)
         low = forced(net, t, mode)
         assert not (low & ~keep).any()
@@ -235,7 +235,7 @@ def run_job(job):
         xy, [xy[i] + (r * math.cos(a), r * math.sin(a)) for r, a, i in offsets], rho)
     families = (("no_fault", []), ("node_discs", disc_family(xy, xy, rho)),
                 ("cover_2rho", disc_family(xy, xy, 2 * rho)))
-    for name, faults in families:
+    for name, faults in families if "disc" in parts else ():
         keep = fault_greedy(net, t, faults, exempt=name == "cover_2rho")
         violated = 100 * violated_discs(net, keep, t, random_discs)
         if name == "cover_2rho" and violated:
@@ -271,6 +271,8 @@ def report(out):
     text = []
     for part, cols in (("spanner", ["kept_pct", "forced_pct", "worst_oneway"]),
                        ("disc", ["kept_pct", "random_disc_violation_pct"])):
+        if part not in set(df.part):
+            continue
         table = df[df.part == part].groupby(["t", "method"])[cols].median().round(2)
         text.append(f"## {part}: median over {df.network.nunique()} networks\n"
                     f"```\n{table.to_string()}\n```\n")
@@ -288,13 +290,15 @@ def main():
     ap.add_argument("--rho", type=float, default=150.0, help="disc radius, metres")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "final"))
+    ap.add_argument("--parts", nargs="+", default=["spanner", "disc"],
+                    choices=["spanner", "disc"])
     args = ap.parse_args()
     graphs = ([(s.replace(":", "_"), s) for s in args.sources] if args.sources
               else discover(args.cache, args.max_nodes))
     if not graphs:
         ap.error(f"no usable graph found in {args.cache}")
     os.makedirs(os.path.join(args.out, "jobs"), exist_ok=True)
-    jobs = [(tag, src, t, args.rho, args.out) for tag, src in graphs for t in args.t]
+    jobs = [(tag, src, t, args.rho, args.out, args.parts) for tag, src in graphs for t in args.t]
     print(f"{len(graphs)} networks, {len(jobs)} jobs, {args.workers} workers", flush=True)
     with Pool(args.workers) as pool:
         for i, msg in enumerate(pool.imap_unordered(run_job, jobs), 1):

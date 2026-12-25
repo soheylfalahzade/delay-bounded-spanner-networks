@@ -73,7 +73,7 @@ Frontier with one-way cap beta (arcs kept %, longest-first; "share" = part of th
 | synthetic_Yazd | 2.0 | 82.3 | 72.4 | 71.9 | 71.9 | 95.3 | 100.0 |
 | synthetic_Yazd | 3.0 | 68.9 | 63.7 | 61.3 | 61.3 | 68.1 | 100.0 |
 
-With beta = 2t at least 91 % of the saving is retained in every tested cell; with beta = 1.5t, 67-95 %.
+On METR-LA and the synthetic networks, beta = 2t retains at least 91 % of the saving. This does not carry over to the OSM networks; see results/ANALYSIS.csv.
 
 ## Limitations
 * Minimal is not minimum; no approximation ratio or size bound is claimed.
