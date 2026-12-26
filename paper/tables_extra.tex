@@ -58,3 +58,17 @@ $t$ & Design & kept \% & sites lost \% & outbound p95 & return p95 & cycle p95 &
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{table}[t]
+\centering
+\caption{Empirical scaling of reverse deletion ($t=2$, one core).}
+\label{tab:runtime}
+\begin{tabular}{lrrrrr}
+\toprule
+Condition & Networks & Arcs & Exponent & 95\% CI & Peak MB \\
+\midrule
+oneway & 29 & 266--3131 & 2.96 & [2.66, 3.80] & 1561 \\
+roundtrip & 29 & 266--3131 & 3.06 & [2.48, 3.40] & 1561 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -45,3 +45,9 @@ t   design
     roundtrip               78.37            0.69          1.78        1.67       1.56       5.09
     roundtrip_cap2t         79.55            0.52          1.56        1.50       1.45       4.68
 ```
+
+## runtime: seconds ~ arcs^slope (empirical, t = 2)
+```
+oneway  29  266--3131  2.96  [2.66, 3.80]  1561
+roundtrip  29  266--3131  3.06  [2.48, 3.40]  1561
+```
