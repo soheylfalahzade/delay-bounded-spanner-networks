@@ -34,3 +34,27 @@ $t$ & Design & kept \% & max oneway & max roundtrip \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{table}[t]
+\centering
+\caption{Emergency response under 150\,m segment-intersection faults (medians).}
+\label{tab:crisis}
+\begin{tabular}{llrrrrrr}
+\toprule
+$t$ & Design & kept \% & sites lost \% & outbound p95 & return p95 & cycle p95 & cycle max \\
+\midrule
+1.5 & fault robust oneway & 98.64 & 0.00 & 1.00 & 1.00 & 1.00 & 1.10 \\
+1.5 & oneway & 96.20 & 0.02 & 1.01 & 1.01 & 1.01 & 1.66 \\
+1.5 & roundtrip & 90.16 & 0.12 & 1.26 & 1.15 & 1.15 & 2.37 \\
+1.5 & roundtrip cap2t & 91.31 & 0.09 & 1.15 & 1.11 & 1.10 & 2.34 \\
+2 & fault robust oneway & 97.93 & 0.00 & 1.00 & 1.00 & 1.01 & 1.18 \\
+2 & oneway & 91.99 & 0.06 & 1.07 & 1.06 & 1.06 & 2.20 \\
+2 & roundtrip & 84.59 & 0.33 & 1.59 & 1.36 & 1.35 & 3.64 \\
+2 & roundtrip cap2t & 85.79 & 0.23 & 1.31 & 1.25 & 1.21 & 3.15 \\
+3 & fault robust oneway & 96.86 & 0.01 & 1.01 & 1.01 & 1.02 & 1.30 \\
+3 & oneway & 87.03 & 0.20 & 1.25 & 1.21 & 1.18 & 2.98 \\
+3 & roundtrip & 78.37 & 0.69 & 1.78 & 1.67 & 1.56 & 5.09 \\
+3 & roundtrip cap2t & 79.55 & 0.52 & 1.56 & 1.50 & 1.45 & 4.68 \\
+\bottomrule
+\end{tabular}
+\end{table}

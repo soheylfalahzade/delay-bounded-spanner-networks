@@ -27,3 +27,21 @@ t   design
     static_mean_greedy        88.18        3.72           2.96
     union_hourly_greedy       89.93        2.97           2.61
 ```
+
+## crisis: medians over 29 networks
+```
+                         kept_pct  sites_lost_pct  outbound_p95  return_p95  cycle_p95  cycle_max
+t   design                                                                                       
+1.5 fault_robust_oneway     98.64            0.00          1.00        1.00       1.00       1.10
+    oneway                  96.20            0.02          1.01        1.01       1.01       1.66
+    roundtrip               90.16            0.12          1.26        1.15       1.15       2.37
+    roundtrip_cap2t         91.31            0.09          1.15        1.11       1.10       2.34
+2.0 fault_robust_oneway     97.93            0.00          1.00        1.00       1.01       1.18
+    oneway                  91.99            0.06          1.07        1.06       1.06       2.20
+    roundtrip               84.59            0.33          1.59        1.36       1.35       3.64
+    roundtrip_cap2t         85.79            0.23          1.31        1.25       1.21       3.15
+3.0 fault_robust_oneway     96.86            0.01          1.01        1.01       1.02       1.30
+    oneway                  87.03            0.20          1.25        1.21       1.18       2.98
+    roundtrip               78.37            0.69          1.78        1.67       1.56       5.09
+    roundtrip_cap2t         79.55            0.52          1.56        1.50       1.45       4.68
+```
