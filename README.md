@@ -1046,6 +1046,32 @@ Status of every script in `extensions/` (main / support / exploratory / supersed
 - Hourly travel times of the base-to-site backbone are synthetic (hours 4 and 17); the interval certificate holds for a stated multiplier mu only, and the synthetic maximum (about 5.5) exceeds mu = 2.
 - The union of per-hour static greedy spanners is also certified; the advantage of the joint construction over it is small (see §5b).
 
+### 8.1 Limitations and Future Work (extension modules)
+
+Covers `calibration/`, `roundtrip/`, `final/` and `audit/`; see also `docs/KEY_FINDINGS.md`.
+
+**Limitations**
+- **Independent intervals versus real traffic.** The envelope certificate lets every arc take any value in
+  its interval independently. Real speeds are spatially and temporally correlated, so many admitted
+  combinations may never occur and the certificate can retain more arcs than necessary. Conversely, it
+  says nothing about values outside the fitted interval (held-out coverage is below 100 %).
+- **Calibration data.** Envelopes were fitted on a freeway sensor graph (METR-LA), not on streets.
+  Street-network experiments use a parametric congestion model.
+- **Snapshot model.** Travel times do not change during a traversal.
+- **Fault models.** Node-based discs keep arcs that cross a disc without an end node inside;
+  `final/segment_faults.py` treats arcs as straight chords. Robustness is tested on sampled discs.
+- **Optimality.** Reverse deletion gives inclusion-minimal, not minimum, sets with no size guarantee. The MILP
+  comparison covers only the one-way condition. Forced-arc bounds become weak as t grows.
+- **Scale and statistics.** The all-pairs engines use dense matrices and were run up to 1,500 nodes.
+  Networks are not fully independent samples (one city appears at two sizes).
+- **Novelty.** Related work for the extension modules has not been surveyed.
+
+**Future work**
+- Measured, map-matched street speeds with held-out days.
+- Correlated (scenario-based) uncertainty sets instead of independent intervals.
+- Approximation guarantees or exact methods for the round-trip condition.
+- Sparse incremental data structures for city-scale round-trip construction.
+
 ---
 
 ## 9. Related Work

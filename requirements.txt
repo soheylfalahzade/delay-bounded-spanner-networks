@@ -5,6 +5,7 @@ matplotlib>=3.7
 seaborn>=0.12
 scipy>=1.10
 tqdm>=4.65
+h5py>=3.8
 
 # Optional, only needed to fetch real OpenStreetMap data (not required for
 # --synthetic runs, the unit tests, or verify_results.py):

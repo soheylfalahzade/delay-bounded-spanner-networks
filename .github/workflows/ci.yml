@@ -62,3 +62,8 @@ jobs:
           name: smoke-test-results-py${{ matrix.python-version }}
           path: results/
           retention-days: 14
+
+      - name: Smoke test of the round-trip, disc-fault and audit modules (offline, synthetic)
+        run: |
+          python final/run_all.py --sources synthetic:Yazd --t 2 --workers 2 --out /tmp/final_ci
+          python audit/run.py --sources synthetic:Yazd --t 2 --workers 2 --no-metr --time-limit 60 --out /tmp/audit_ci
