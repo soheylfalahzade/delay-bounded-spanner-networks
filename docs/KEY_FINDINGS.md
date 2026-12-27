@@ -23,3 +23,5 @@ Scope for all items: OpenStreetMap road topology with a **parametric** hourly co
    1.18 (one-way) at t = 1.5, 2, 3. A cap beta = 2t narrows but does not close the gap.
 7. **Scaling is a limitation.** Reverse-deletion time grows empirically about as arcs^3 (95 % intervals
    [2.66, 3.80] one-way, [2.48, 3.40] round trip; 29 networks, 266-3131 arcs).
+
+The cubic growth above is that of the dense engine. For the one-way condition, final/fast.py returns the same arc set with local witness searches (see results/speedup.csv). No such speed-up is available for round trips.
