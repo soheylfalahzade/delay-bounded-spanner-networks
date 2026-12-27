@@ -17,3 +17,9 @@ Scope for all items: OpenStreetMap road topology with a **parametric** hourly co
    lowers this to 1.0, 2.5 and 3.1 %, but not to zero.
 5. **Negative result.** The provable 2-rho cover condition protects against arbitrary discs but removes
    essentially no arcs (median retention 100 % at rho = 150 m).
+
+6. **Emergency response is worse on round-trip spanners.** Under 150 m segment faults, the median 95th
+   percentile of the base-site-base time ratio is 1.15, 1.35 and 1.56 (round trip) against 1.01, 1.06 and
+   1.18 (one-way) at t = 1.5, 2, 3. A cap beta = 2t narrows but does not close the gap.
+7. **Scaling is a limitation.** Reverse-deletion time grows empirically about as arcs^3 (95 % intervals
+   [2.66, 3.80] one-way, [2.48, 3.40] round trip; 29 networks, 266-3131 arcs).
